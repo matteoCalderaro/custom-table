@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Simulator - Price To Win</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container-fluid p-0 d-flex align-items-center">
+            <a class="navbar-brand text-white" href="#">
+                <div class="brand-logo-container bg-primary">
+                    <div class="brand-logo-inner"></div>
+                </div>
+                PRICE TO WIN
+            </a>
+            <div class="collapse navbar-collapse h-100" id="navbarNav">
+                <ul class="navbar-nav h-100">
+                    <li class="nav-item"><a class="nav-link" href="#">NET-NET-NET PRICE MATRIX</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">HISTORICAL MARGIN ANALYSIS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">CUSTOMER CLUSTERING</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">PRICE SIMULATOR</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header bg-white px-4 py-3">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#">DE - Germany</a> / Price Simulator</li></ol></nav>
+        <h5 class="fw-bolder">Price Simulator</h5>
+    </header>
+
+    <div class="d-flex gap-3 p-4">
+        <div class="info-icon border rounded-circle d-flex align-items-center justify-content-center fs-5 text-primary">
+            <i class="bi bi-clock"></i>
+        </div>
+        <div class="info-text d-flex flex-column justify-content-between">
+            <h6 class="fw-semibold">Select a quotation to begin</h6>
+            <p class="text-body-secondary">Click any row below to open the full simulation detail</p>
+        </div>
+    </div>
+
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-title"><i class="bi bi-clock"></i> Quotations</div>
+            
+            <div class="d-flex align-items-center gap-2">
+                <!-- Dropdown Utenti -->
+                <div class="dropdown filter-group state-selected" id="userFilter">
+                    <div class="filter-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person"></i>
+                        <span id="selectedUserText">U.FERRARI</span>
+                        <i class="bi bi-x-lg ms-2" id="resetUserBtn"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm py-0" style="min-width: 250px; font-size: 0.85rem;">
+                        <li>
+                            <a class="dropdown-item py-2 active" href="#" data-value="U.FERRARI" data-label="U.FERRARI">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-check me-2 text-primary"></i>
+                                        <span class="lh-sm">
+                                            Le mie<br>quotazioni
+                                        </span>
+
+                                    </div>
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold" style="font-size: 0.65rem;">U.FERRARI</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-0"></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="" data-label="Created by"><span><i class="bi bi-check me-2 text-primary"></i>Tutti gli utenti</span></a></li>                        <li><hr class="dropdown-divider my-0"></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="A.MOSER" data-label="A.MOSER"><span><i class="bi bi-check me-2 text-primary"></i>A.MOSER</span></a></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="L.ROSSI" data-label="L.ROSSI"><span><i class="bi bi-check me-2 text-primary"></i>L.ROSSI</span></a></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="M.BAUER" data-label="M.BAUER"><span><i class="bi bi-check me-2 text-primary"></i>M.BAUER</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Dropdown Data -->
+                <div class="dropdown filter-group state-placeholder" id="dateFilter">
+                    <div class="filter-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-calendar4"></i>
+                        <span id="selectedDateText">Data</span>
+                        <i class="bi bi-x-lg ms-2 d-none" id="resetDateBtn"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm py-0" style="min-width: 200px; font-size: 0.85rem;">
+                        <li><a class="dropdown-item py-2 active" href="#" data-value="" data-label="Data"><span><i class="bi bi-check me-2 text-primary"></i>Tutte le date</span></a></li>
+                        <li><hr class="dropdown-divider my-0"></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="25 Mar 2026" data-label="25 Mar 2026"><span><i class="bi bi-check me-2 text-primary"></i>25 Mar 2026</span></a></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="24 Mar 2026" data-label="24 Mar 2026"><span><i class="bi bi-check me-2 text-primary"></i>24 Mar 2026</span></a></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="23 Mar 2026" data-label="23 Mar 2026"><span><i class="bi bi-check me-2 text-primary"></i>23 Mar 2026</span></a></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="22 Mar 2026" data-label="22 Mar 2026"><span><i class="bi bi-check me-2 text-primary"></i>22 Mar 2026</span></a></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="21 Mar 2026" data-label="21 Mar 2026"><span><i class="bi bi-check me-2 text-primary"></i>21 Mar 2026</span></a></li>
+                        <li><a class="dropdown-item py-2" href="#" data-value="19 Mar 2026" data-label="19 Mar 2026"><span><i class="bi bi-check me-2 text-primary"></i>19 Mar 2026</span></a></li>
+                    </ul>                </div>
+
+                <div class="search-wrapper" style="width: 250px;">
+                    <i class="bi bi-search search-icon-left"></i>
+                    <input type="text" class="form-control search-input" placeholder="Filter by doc, customer, user...">
+                    <i class="bi bi-x-lg d-none" id="resetSearchIcon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle" id="quotationsTable" style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Sales Document</th>
+                        <th>Customer ID</th>
+                        <th class="w-100">Customer Name</th>
+                        <th>Created By</th>
+                        <th>Data</th>
+                        <th class="text-end" style="min-width: 150px;">Net Price</th>
+                        <th class="text-center">CM %</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><a href="#" class="doc-link">5010454057</a></td><td class="fw-light">50100778</td><td>GRUPO ELECTRO STOCKS-CONDAL</td><td class="fw-medium">U.FERRARI</td><td class="fw-light">25 Mar 2026</td><td class="text-end"><strong>1.450,00 €</strong></td><td class="text-center text-cm-green">8,0%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                    <tr><td><a href="#" class="doc-link">5010454131</a></td><td class="fw-light">50103891</td><td>CABLES Y REDES SA</td><td>A.MOSER</td><td class="fw-light">25 Mar 2026</td><td class="text-end"><strong>3.050,00 €</strong></td><td class="text-center text-cm-orange">4,1%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                    <tr><td><a href="#" class="doc-link">5010454115</a></td><td class="fw-light">50104502</td><td>DISTRIB. ELÉCTRICA NORTE</td><td>U.FERRARI</td><td class="fw-light">24 Mar 2026</td><td class="text-end"><strong>1.050,00 €</strong></td><td class="text-center text-cm-orange">4,6%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                    <tr><td><a href="#" class="doc-link">5010454099</a></td><td class="fw-light">50102345</td><td>ELECTROMAT IBERIA SL</td><td>M.BAUER</td><td class="fw-light">24 Mar 2026</td><td class="text-end"><strong>1.446,77 €</strong></td><td class="text-center text-cm-green">7,2%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                    <tr><td><a href="#" class="doc-link">5010454082</a></td><td class="fw-light">50107740</td><td>ELECTRO CASTELLÓN SA</td><td>A.MOSER</td><td class="fw-light">23 Mar 2026</td><td class="text-end"><strong>3.258,61 €</strong></td><td class="text-center text-cm-orange">5,3%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                    <tr><td><a href="#" class="doc-link">5010453981</a></td><td class="fw-light">50098221</td><td>SCHNEIDER ELECTRIC IBERIA</td><td>L.ROSSI</td><td class="fw-light">22 Mar 2026</td><td class="text-end"><strong>1.380,00 €</strong></td><td class="text-center text-cm-orange">6,1%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                    <tr><td><a href="#" class="doc-link">5010453874</a></td><td class="fw-light">50091104</td><td>REXEL DISTRIBUCIÓN SL</td><td>U.FERRARI</td><td class="fw-light">21 Mar 2026</td><td class="text-end"><strong>2.900,00 €</strong></td><td class="text-center text-cm-red">3,8%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                    <tr><td><a href="#" class="doc-link">5010453762</a></td><td class="fw-light">50087650</td><td class="fw-normal">WÜRTH INDUSTRIE SERVICE</td><td>M.BAUER</td><td class="fw-light">19 Mar 2026</td><td class="text-end"><strong>1.120,00 €</strong></td><td class="text-center text-cm-green">9,2%</td><td><a class="btn btn-sm btn-outline-primary">SIMULATE <i class="bi bi-arrow-right"></i></a></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer-info text-body-secondary d-flex gap-2">
+            <span id="tableInfo">8 of 8 records shown</span>
+            <span id="searchInfo" class="d-none"> · filtered by "<span id="searchText"></span>" <a href="#" id="clearSearch" class="text-decoration-none">clear</a></span>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="script.js"></script>
+  
+</body>
+</html>

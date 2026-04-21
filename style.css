@@ -1,0 +1,352 @@
+:root {
+    --pry-active-blue: #0082c8;
+    --pry-border: #dee2e6;
+    --bs-secondary-color: #868e96;
+    --pry-success: #28a745;
+    --pry-warning: #ffc107;
+    --pry-danger: #dc3545;
+}
+
+body {
+    font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+    background-color: #eaecf0;
+    color: #333;
+    font-size: 0.775rem;
+}
+
+h5, h6, p {
+    margin: 0;
+}
+
+h5 {
+    font-size: 1.15em;
+    font-weight: 600;
+}
+
+h6 {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+/* --- Typography & Tables --- */
+.table {
+    margin-bottom: 0 !important;
+}
+.table.dataTable {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+
+.table th,
+.table td {
+    white-space: nowrap;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    text-transform: uppercase;
+    font-size: 0.70rem;
+    color: #8a93a0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 10px 1rem;
+}
+
+.table td {
+    padding: 9px 1rem;
+    vertical-align: middle;
+    font-size: 0.97em;
+    border-bottom: 1px solid #f0f0f0;
+    color: #495057;
+}
+
+.doc-link {
+    color: var(--pry-active-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.text-cm-green { color: var(--pry-success) !important; font-weight: 600; }
+.text-cm-orange { color: #f39c12 !important; font-weight: 600; }
+.text-cm-red { color: var(--pry-danger) !important; font-weight: 600; }
+
+/* --- Navbar Styles --- */
+.navbar-custom {
+    background-color: #2d354a;
+    padding: 0;
+    height: 60px;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.brand-logo-container {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo-inner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo-inner::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0 1.2rem !important;
+    line-height: 60px;
+    height: 60px;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.nav-link.active {
+    color: white !important;
+    font-weight: 600;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--pry-active-blue);
+}
+
+/* --- Layout Components --- */
+.page-header {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--pry-border);
+}
+
+.breadcrumb {
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.breadcrumb-item a {
+    color: var(--pry-active-blue);
+    text-decoration: none;
+}
+
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    border-color: #c6c7ff !important;
+    background-color: #d7e5f1;
+    color: var(--pry-active-blue);
+    font-size: 1.25rem;
+}
+
+.section-container {
+    background: white;
+    margin: 0 1.5rem 1.5rem 1.5rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--pry-border);
+}
+
+.section-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--pry-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- Dropdown Custom Styles --- */
+.filter-group {
+    height: 32px;
+}
+
+.filter-btn {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    border: 1px solid var(--pry-border);
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: white;
+    color: var(--bs-secondary-color);
+}
+.filter-btn:hover { background-color: white !important; }
+
+/* Stato Selected (Blu/Azzurrino) */
+.filter-group.state-selected .filter-btn {
+    background-color: #f0f7ff !important;
+    border-color: var(--pry-active-blue) !important;
+    color: var(--pry-active-blue) !important;
+}
+
+.filter-btn > i:not(.bi-x-lg) {
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.filter-btn .bi-x-lg {
+    font-size: 0.75rem !important;
+    margin-left: auto;
+}
+
+.filter-btn .bi-x-lg.d-none {
+    display: none !important;
+}
+
+.dropdown-toggle::after {
+    font-size: 1.1rem !important;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+}
+
+.dropdown-menu {
+    min-width: 200px; 
+    font-size: 0.75rem !important;
+}
+
+.dropdown-item {
+    color: var(--bs-secondary-color) !important;
+    transition: all 0.2s;
+    font-size: 0.75rem !important;
+}
+
+.dropdown-item:hover {
+    color: var(--pry-active-blue) !important;
+    background-color: #f8f9fa;
+}
+
+.dropdown-item.active { 
+    background-color: #f0f7ff !important; 
+    color: var(--pry-active-blue) !important; 
+    font-weight: 600;
+}
+.dropdown-item .bi-check {
+    visibility: hidden;
+}
+
+.dropdown-item.active .bi-check {
+    visibility: visible;
+}
+
+/* Rendiamo i divisori del dropdown più tenui */
+.dropdown-menu .dropdown-divider {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    margin: 0.25rem 0;
+}
+
+/* Adeguamento bottoni in tabella */
+.table .btn-outline-primary {
+    --bs-btn-color: var(--bs-secondary-color);
+    --bs-btn-border-color: var(--pry-border);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--pry-active-blue);
+    --bs-btn-hover-border-color: var(--pry-active-blue);
+    
+    font-size: 0.83em;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.25rem 0.75rem;
+}
+
+/* Attiva l'effetto hover del bottone al passaggio del mouse sulla riga */
+.table tbody tr:hover > td {
+    background-color: #f5fafe !important;
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover .btn-outline-primary {
+    color: var(--bs-btn-hover-color) !important;
+    background-color: var(--bs-btn-hover-bg) !important;
+    border-color: var(--bs-btn-hover-border-color) !important;
+}
+
+/* --- Toolbar & Footer --- */
+.search-wrapper { 
+    position: relative; 
+    min-width: 250px;
+}
+
+.search-icon-left { 
+    position: absolute; 
+    left: 10px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: #ccc; 
+    z-index: 10;
+    pointer-events: none;
+}
+
+.search-input { 
+    padding-left: 35px; 
+    padding-right: 35px; 
+    font-size: 0.8rem; 
+    height: 32px; 
+    border-color: var(--pry-border); 
+}
+
+#resetSearchIcon {
+    position: absolute; 
+    right: 10px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: #6c757d; 
+    cursor: pointer; 
+    font-size: 0.8rem;
+    z-index: 10;
+}
+
+.footer-info {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    background-color: #fafafa;
+    border-top: 1px solid var(--pry-border);
+}
